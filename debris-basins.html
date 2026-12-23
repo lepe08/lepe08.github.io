@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="How recently a canyon burned, not how much rain fell, best explains how fast its debris basin fills.">
+<meta property="og:title" content="Fire, El Niño and Debris Basins | Alexis Lepe">
+<meta property="og:description" content="How recently a canyon burned, not how much rain fell, best explains how fast its debris basin fills.">
+<meta property="og:image" content="https://lepe08.github.io/debris-fire.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 22c6-10 10 2 16-8s8-4 8-4' fill='none' stroke='%23b8733a' stroke-width='3'/%3E%3C/svg%3E">
+<title>Fire, El Niño and Debris Basins | Alexis Lepe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topbar" aria-label="Portfolio"><div class="wrap"><b>Alexis Lepe</b><a href="index.html#work">All projects</a></div></nav>
+
+<main class="wrap page">
+  <p class="note" style="margin:0 0 10px!important">Cal Poly Pomona, GEO 4430 Geospatial Data Analysis, Fall 2026</p>
+  <h1>Fire, El Niño and Debris Basins in the San Gabriel Mountains</h1>
+  <p class="stand">How recently a canyon burned, not how much rain fell, best explains how fast its debris basin fills. El Niño winters add to it, mostly where it hasn't burned.</p>
+  <figure><a href="debris-fire.jpg"><img src="debris-fire.jpg" alt="Fire history map of 84 catchments, darkest between Altadena and Sierra Madre"></a><figcaption>Fires since 1984 in each catchment. Pale is none, dark red is three. Pink is all burned area. Data: Geyman and Lamb (2026), CAL FIRE.</figcaption></figure>
+
+  <div class="two">
+    <div>
+      <h2>Why it matters now</h2>
+      <p>Debris basins are the pits at canyon mouths that catch mud and rock before it reaches homes. LA County has to clear them before they fill.</p>
+      <p>The Eaton Fire burned 19 of the 84 catchments in January 2025. Winter 2026 to 2027 is their third since the fire, and NOAA forecast a strong El Niño for it. My model points to roughly five times normal sediment there. That is a rough estimate, not a forecast.</p>
+    </div>
+    <div class="chart"><h3>Median sediment by winters since a big fire (mm per year)</h3>
+      <div class="barrow"><div><span>1st winter</span><b>21.5</b></div><i style="width:100%;background:var(--ember)"></i></div>
+      <div class="barrow"><div><span>2nd winter</span><b>8.4</b></div><i style="width:39%;background:var(--ember2)"></i></div>
+      <div class="barrow"><div><span>3rd to 5th winters</span><b>2.9</b></div><i style="width:13.5%;background:var(--ember3)"></i></div>
+      <div class="barrow"><div><span>No recent big fire</span><b>1.1</b></div><i style="width:5%;background:var(--grey)"></i></div>
+      <p class="note">177 surveys that each covered exactly one winter.</p>
+    </div>
+  </div>
+
+  <h2 style="margin:60px 0 0">What I found</h2>
+  <div class="two" style="margin-top:20px">
+    <div class="fig"><a href="debris-clusters.jpg"><img src="debris-clusters.jpg" alt="Local Moran's I map with a cluster of 18 often-burned basins between Altadena and Sierra Madre"></a><h3>Fires cluster between Altadena and Sierra Madre</h3><p>18 basins burned often next to others that burned often (red). Global Moran's I was 0.51, p under 0.001. All 18 burned in the Eaton Fire.</p></div>
+    <div class="fig"><a href="debris-elnino.jpg"><img class="fit" src="debris-elnino.jpg" alt="Box plot: median yield 3.54 in El Niño years and 1.81 in other years"></a><h3>El Niño winters bring about twice the sediment</h3><p>Medians were 3.54 and 1.81 mm per year (p = 0.002). Yearly rain totals were not significant, so storm intensity is the likelier reason.</p></div>
+  </div>
+  <p style="max-width:44em;margin:18px 0 0">After accounting for El Niño, rain and catchment size, a full burn still meant about <b>25 times</b> normal sediment the first winter, <b>8 times</b> the second and <b>3 times</b> by winters three to five. I also tested whether fire acts differently from place to place. GWR did not beat a single model for the whole front, so I found no sign that it does.</p>
+
+  <div class="two">
+    <div>
+      <h2>How I did it</h2>
+      <ol>
+        <li>Compared five stretches of mountain front and chose the 84 basins with the best survey record.</li>
+        <li>Joined debris basin surveys with NOAA El Niño data, PRISM rainfall and CAL FIRE perimeters, by water year.</li>
+        <li>Mapped the study area, fire history and sediment yield in ArcGIS Pro.</li>
+        <li>Ran t-tests, correlations and multiple regression in Excel.</li>
+        <li>Ran Global and Local Moran's I, GLR and GWR in ArcGIS Pro.</li>
+      </ol>
+      <p class="note">I used Claude to prepare the data in Python, make the charts and re-run the tests as a check. I ran the main tests and made the maps.</p>
+    </div>
+    <div>
+      <h2>What it means for LA County</h2>
+      <p>Rank basins by time since fire. Those in their first or second winter after a big burn need attention every year, El Niño or not. El Niño forecasts matter most where it hasn't burned.</p>
+      <h3>Limits</h3>
+      <p>Surveys have no exact dates and were more common in wet years. The records show how much of a canyon burned, not how severely.</p>
+      <a class="btn primary" href="debris-basins-paper.pdf" target="_blank" rel="noopener" data-goatcounter-click="open: Debris basins paper">Read the paper (PDF)</a>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>Alexis Lepe · GIS portfolio · Updated December 2026</span><a href="https://www.linkedin.com/in/alexis-lepe-332b83250/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+</body>
+</html>
